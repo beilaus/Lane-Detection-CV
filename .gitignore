@@ -1,0 +1,11 @@
+# ROS 2 Build Artifacts (The big ones)
+build/
+install/
+log/
+
+# IDEs and System files
+.vscode/
+.agents/
+.env
+
+
