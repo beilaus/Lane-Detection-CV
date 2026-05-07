@@ -1,0 +1,40 @@
+# Lane-Detection-CV System Requirements
+
+Since you are on a new Linux laptop, you will need to install the following system-level dependencies. These are not standard Python "requirements", but rather the C++, ROS2, and Computer Vision libraries needed for the project.
+
+## 1. Operating System
+*   **Linux**: Ubuntu 24.04 (Noble Numbat) is recommended for ROS2 Jazzy.
+
+## 2. Core ROS2 Installation (Jazzy Jalisco)
+Follow the official ROS2 Jazzy installation guide to install:
+*   `ros-jazzy-desktop-full` (includes RViz2 and common tools)
+
+## 3. Project Dependencies (Install via apt)
+Run the following command to install the specific libraries used in our `CMakeLists.txt`:
+
+```bash
+sudo apt update && sudo apt install -y \
+    build-essential \
+    cmake \
+    git \
+    libopencv-dev \
+    ros-jazzy-cv-bridge \
+    ros-jazzy-image-transport \
+    ros-jazzy-sensor-msgs \
+    ros-jazzy-rclcpp
+```
+
+## 4. Build Tools
+Ensure your ROS2 environment is sourced before building:
+*   `colcon` (The ROS2 build tool): `sudo apt install python3-colcon-common-extensions`
+
+## 5. Media
+*   `ffmpeg`: For any video pre-processing or debugging.
+*   A sample video file (e.g., `highway.mp4`) located in your project directory.
+32: 
+33: ## 6. Python Dependencies (Optional - For Prototyping)
+34: While the core engine is C++, you may want Python for quick prototyping or data analysis.
+35: 
+36: ```bash
+37: pip install opencv-python numpy matplotlib
+38: ```
