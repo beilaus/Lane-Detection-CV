@@ -11,15 +11,13 @@
 class VideoPublisher : public rclcpp::Node {
 public:
   VideoPublisher() : rclcpp::Node("video_publisher") {
-    // 1. Create your publisher here:
-    publisher_ = this->create_publisher<sensor_msgs::msg::Image>(
-        "video_frames", 10); // WIll publish to topic 'video_frames' and hold
-                             // buffer of up to 10 frames before overwriting.
+    publisher_ =
+        this->create_publisher<sensor_msgs::msg::Image>("video_frames", 10);
+    // WIll publish to topic 'video_frames' and hold
+    // buffer of up to 10 frames before overwriting.
 
-    // 2. Open your video file:
     cap_.open("/home/beilaus/lane-detection/data/test_video.mp4");
 
-    // Creates timer (runs every 33ms):
     timer_ = this->create_wall_timer(std::chrono::milliseconds(33),
                                      [this]() { this->timer_callback(); });
   }
@@ -39,13 +37,13 @@ private:
     if (!cap_.read(frame)) {
       cap_.set(cv::CAP_PROP_POS_FRAMES, 0);
     }
-    // Build the Message:
+
     auto msg = sensor_msgs::msg::Image();
     msg.header.stamp = this->now(); // Capturing current time
     msg.header.frame_id = "camera_link";
     msg.height = frame.rows;
     msg.width = frame.cols;
-    msg.encoding = "bgr8";
+    msg.encoding = "bgr8"; // Opencv uses blue-green-red format
     msg.step = frame.step;
 
     // Transferring image from frame to msg.data, using std::memcpy
@@ -53,21 +51,17 @@ private:
     msg.data.resize(size);
     std::memcpy(msg.data.data(), frame.data, size);
 
-    // Publishing to topic:
+    // Publishing to topic
     publisher_->publish(msg);
   }
 };
 
 int main(int argc, char **argv) {
-  // ROS2 init
   rclcpp::init(argc, argv);
   // Create the node as a shared ptr
   auto node = std::make_shared<VideoPublisher>();
-
   rclcpp::spin(node); // Spins until receives stop command.
-
-  if (rclcpp::ok()) {
+  if (rclcpp::ok())
     rclcpp::shutdown();
-  }
   return 0;
 }
