@@ -8,12 +8,15 @@
 #include <rclcpp/utilities.hpp>
 #include <sensor_msgs/msg/image.hpp>
 
+// This class reads from a video file, converts it to a ROS2 image message,
+// and publishes it to the topic "video_frames".
+
 class VideoPublisher : public rclcpp::Node {
 public:
   VideoPublisher() : rclcpp::Node("video_publisher") {
     publisher_ =
         this->create_publisher<sensor_msgs::msg::Image>("video_frames", 10);
-    // WIll publish to topic 'video_frames' and hold
+    // Will publish to topic 'video_frames' and hold
     // buffer of up to 10 frames before overwriting.
 
     cap_.open("/home/beilaus/lane-detection/data/test_video.mp4");
@@ -36,6 +39,9 @@ private:
     // and loops over to the beginning once covered all frames
     if (!cap_.read(frame)) {
       cap_.set(cv::CAP_PROP_POS_FRAMES, 0);
+    }
+    if (frame.empty()) {
+      return; // Skips cycle and waits for the next loop.
     }
 
     auto msg = sensor_msgs::msg::Image();

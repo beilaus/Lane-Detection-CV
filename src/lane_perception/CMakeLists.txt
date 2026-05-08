@@ -16,8 +16,18 @@ find_package(OpenCV REQUIRED)
 # Add the executable
 add_executable(video_publisher src/video_publisher.cpp)
 
+add_executable(lane_perception src/lane_perception.cpp)
+
 # Link dependencies
 ament_target_dependencies(video_publisher
+  rclcpp
+  sensor_msgs
+  cv_bridge
+  image_transport
+  OpenCV
+)
+
+ament_target_dependencies(lane_perception
   rclcpp
   sensor_msgs
   cv_bridge
@@ -28,7 +38,13 @@ ament_target_dependencies(video_publisher
 # Install the executable
 install(TARGETS
   video_publisher
+  lane_perception
   DESTINATION lib/${PROJECT_NAME}
+)
+
+install(DIRECTORY
+  launch
+  DESTINATION share/${PROJECT_NAME}
 )
 
 if(BUILD_TESTING)
