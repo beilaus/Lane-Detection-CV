@@ -1,9 +1,18 @@
+
+
+
+
+
+
+
+
 # ROS2 Lane Detection
-Building a fast lane detection engine from scratch. The goal is to process high-speed highway and F1 footage in under 10ms using C++20 and ROS2.
+Building a fast lane detection engine from scratch. The goal is to process high-speed highway and F1 footage efficiently using C++20 and ROS2.
 
 ### Demonstration
 Watch the system in action:
-https://github.com/beilaus/Lane-Detection-CV/raw/main/lane_output.mp4
+
+https://github.com/user-attachments/assets/142e93e0-926b-4803-8bed-b53dd02af528
 
 ### The Approach
 - **Clean Split**: Keeping ROS2 process separate from the actual math logic.
