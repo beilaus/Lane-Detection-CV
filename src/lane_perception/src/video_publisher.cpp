@@ -18,15 +18,13 @@ public:
         this->create_publisher<sensor_msgs::msg::Image>("video_frames", 10);
     // Will publish to topic 'video_frames' and hold
     // buffer of up to 10 frames before overwriting.
-
+    RCLCPP_INFO(this->get_logger(), "Loaded test_video.mp4 as source video file!");
     cap_.open("/home/beilaus/lane-detection/data/test_video.mp4");
 
-    timer_ = this->create_wall_timer(std::chrono::milliseconds(33),
-                                     [this]() { this->timer_callback(); });
+    timer_ = this->create_wall_timer(std::chrono::milliseconds(33), [this]() { this->timer_callback(); });
   }
 
 private:
-  // Private fields:
   std::shared_ptr<rclcpp::Publisher<sensor_msgs::msg::Image>> publisher_;
   std::shared_ptr<rclcpp::TimerBase> timer_;
   cv::VideoCapture cap_;
