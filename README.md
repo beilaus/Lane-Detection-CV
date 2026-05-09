@@ -3,8 +3,7 @@ Building a fast lane detection engine from scratch. The goal is to process high-
 
 ### Demonstration
 Watch the system in action:
-<br>
-<video src="./lane_output.mp4" width="800" controls></video>
+https://github.com/beilaus/Lane-Detection-CV/raw/main/lane_output.mp4
 
 ### The Approach
 - **Clean Split**: Keeping ROS2 process separate from the actual math logic.
@@ -12,8 +11,8 @@ Watch the system in action:
 - **Math**: Doing the actual calculations for lane positions and curvature manually.
 
 ### The Pipeline Architecture
-1. **Camera Calibration & IPM**: `cv::getPerspectiveTransform` to convert the dashcam perspective into a 2D "Bird's Eye View" (BEV).
-2. **Feature Extraction**: Using the HLS color space (specifically the Saturation channel) combined with Binary Thresholding to isolate road lines.
+1. **Camera Calibration & IPM**: `cv::getPerspectiveTransform` to convert the dashcam perspective into a 2D "Bird's Eye View".
+2. **Feature Extraction**: Using the HLS color space (focusing on the saturation channel) combined with Binary Thresholding to isolate road lines.
 3. **Histogram Anchor Detection**: Summing columns in the bottom half of the image to find the starting bases of the left and right lanes.
 4. **Temporal Smoothing (Persistence)**: Low-pass filter (`alpha = 0.1`) on the anchors to ensure the lane tracking survives "Empty Road" sections and dashed-line gaps without snapping.
 5. **Sliding Window Search**: 9-window vertical climb to extract dense `(x, y)` coordinate vectors for both lanes.
